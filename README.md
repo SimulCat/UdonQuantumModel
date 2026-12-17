@@ -1,18 +1,18 @@
-# VRChat Wave/Particle Demo
+# VRChat Particle Demo
 
 This repository contains assets and example scenes that demonstrate how to build and recreate the 2D particle simulations used in VRChat worlds published by K_Cat (KilkennyCat).
 
 The repository currently contains one pre-configured scene: **BasicParticleDemo**.
 
 ## Technical notes:
-Because GPU compute shaders are not permitted in VRChat world projects, the assets here were built using a related component called a Custom Render Texture (CRT).
+Because VRChat world projects don't allow GPU compute shaders, these assets were built using a related component called a Custom Render Texture (CRT).
 This technique lets numerical solutions run on the GPU. The output is passed directly to rendering shaders as a render texture without requiring data to pass through the CPU. From there, custom fragment or surface shaders can then display the output.
 
 Another benefit is that, like a compute shader, the CRT can be run selectively, updating only when required, not every frame. This results in a very efficient model that allows these simulations to run on mobile devices and standalone VR headsets. 
 
 ## Prerequisite
 
-Begin with a new VRChat world project (Unity 2022 or Unity 6) note you may need to add TextMeshPro (just the essentials), as this is used in the demo user interface.
+Begin with a new VRChat world project (Unity 2022 or Unity 6) note that you may need to add TextMeshPro (just the essentials), as this is used in the demo user interface.
 
 ## Usage
 

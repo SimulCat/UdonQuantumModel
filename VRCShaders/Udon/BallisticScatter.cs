@@ -57,8 +57,8 @@ public class BallisticScatter : UdonSharpBehaviour
 
     [SerializeField, Range(1, 8), FieldChangeCallback(nameof(SimScale))]
     public float simScale;
-    [SerializeField, Tooltip("Exaggerate/Suppress Beam Particle Size"), Range(0.1f, 5f), FieldChangeCallback(nameof(ParticleSize))] float particleSize = 1;
-    [SerializeField] private float maxParticleSize = 1;
+    [SerializeField, Tooltip("Exaggerate/Suppress Beam Particle Size"), FieldChangeCallback(nameof(ParticleSize))] float particleSize = 3;
+    [SerializeField] private float maxParticleSize = 10;
     [SerializeField,FieldChangeCallback(nameof(DisplayColour))]
     public Color displayColour = Color.cyan;
     [SerializeField,FieldChangeCallback(nameof(MaxParticleP))]
@@ -360,7 +360,7 @@ public class BallisticScatter : UdonSharpBehaviour
         get => particleSize;
         set
         {
-            value = Mathf.Clamp(value, 0.1f, 5.0f);
+            value = Mathf.Min(value, maxParticleSize);
             particleSize = value;
             checkMarkerSizes();
         }
@@ -830,8 +830,9 @@ public class BallisticScatter : UdonSharpBehaviour
         }
         if (particleSizeSlider != null)
         {
-            particleSize = Mathf.Clamp(particleSize, 0.1f, maxParticleSize);
-            particleSizeSlider.SetLimits(0.1f, maxParticleSize);
+            float minSize = maxParticleSize * 0.1f;
+            particleSize = Mathf.Clamp(particleSize, minSize, maxParticleSize);
+            particleSizeSlider.SetLimits(minSize, maxParticleSize);
             particleSizeSlider.SetValue(particleSize);
             particleSizeSlider.ClientVariableName = "particleSize";
         }
@@ -913,6 +914,7 @@ public class BallisticScatter : UdonSharpBehaviour
         ScreenDistance = simSize.x;
         ParticleP = particleP;
         ParticlePlayState = particlePlayState;
+        ParticleSize = particleSize;
         crtUpdateRequired = true;
         //Debug.Log("BScatter Started");
     }

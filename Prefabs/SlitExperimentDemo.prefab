@@ -59,7 +59,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   _udonSharpBackingUdonBehaviour: {fileID: 2971970792469889493}
-  laserLines: {fileID: 3766018599046550128}
+  myLineArray: {fileID: 3766018599046550128}
   simSize: {x: 4.8, y: 1.6, z: 0.1}
   slitWidth: 0.1
   slitPitch: 0.2
@@ -68,6 +68,21 @@ MonoBehaviour:
   slitsChanged: 0
   worldScale: 10
   simScale: 1
+  lineVertices:
+  - {x: -2.4, y: -0.8, z: 0}
+  - {x: 2.4, y: -0.8, z: 0}
+  - {x: -2.4, y: 0.8, z: 0}
+  - {x: 2.4, y: 0.8, z: 0}
+  - {x: -2.4, y: -0.8, z: 0}
+  - {x: -2.4, y: 0.8, z: 0}
+  - {x: 2.4, y: -0.8, z: 0}
+  - {x: 2.4, y: 0.8, z: 0}
+  - {x: -2.2, y: -0.8, z: 0}
+  - {x: -2.2, y: 0.050000012, z: 0}
+  - {x: -2.2, y: 0.8, z: 0}
+  - {x: -2.2, y: -0.050000012, z: 0}
+  - {x: -2.2, y: 0.15, z: 0}
+  - {x: -2.2, y: 0.25, z: 0}
 --- !u!114 &2971970792469889493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,11 +194,17 @@ MonoBehaviour:
   - {x: -2.4, y: 0.8, z: 0}
   - {x: 2.4, y: -0.8, z: 0}
   - {x: 2.4, y: 0.8, z: 0}
-  lineColour: {r: 1, g: 0, b: 0.84544754, a: 1}
+  - {x: -2.2, y: -0.8, z: 0}
+  - {x: -2.2, y: 0.050000012, z: 0}
+  - {x: -2.2, y: 0.8, z: 0}
+  - {x: -2.2, y: -0.050000012, z: 0}
+  - {x: -2.2, y: 0.15, z: 0}
+  - {x: -2.2, y: 0.25, z: 0}
+  lineColour: {r: 1, g: 0, b: 0.6615062, a: 1}
   alpha: 1
   _material: {fileID: 2100000, guid: 8758af698ea21bf419191a95bc557bc2, type: 2}
   templateMaterial: {fileID: 0}
-  vertexCount: 32
+  vertexCount: 56
 --- !u!114 &2002136498223017471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,8 +343,8 @@ MonoBehaviour:
   speedRange: 35
   worldScale: 1
   simScale: 2
-  particleSize: 1
-  maxParticleSize: 1
+  particleSize: 3.3
+  maxParticleSize: 10
   displayColour: {r: 0, g: 1, b: 1, a: 1}
   maxParticleP: 50
   minParticleP: 10
@@ -332,7 +353,7 @@ MonoBehaviour:
   togPlayPauseStop: {fileID: 8522480133068538006}
   togProbability: {fileID: 3798106333975906200}
   togPulseParticles: {fileID: 1847693794128386118}
-  particleSizeSlider: {fileID: 0}
+  particleSizeSlider: {fileID: 3046558807858007503}
   probVizSlider: {fileID: 4075052645728595092}
   pulseWidthSlider: {fileID: 8252089107975601655}
   speedRangeSlider: {fileID: 2014511125078716099}
@@ -662,39 +683,6 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 661821952621481497, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializedProgramAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
-        type: 2}
-    - target: {fileID: 687081143855392763, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
-      objectReference: {fileID: 0}
-    - target: {fileID: 696002954944006029, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializedProgramAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: f115882af001b9b42b794a9185b8b4da,
-        type: 2}
-    - target: {fileID: 718822056910145943, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: SliderClient
-      value: 
-      objectReference: {fileID: 8377627374351560427}
-    - target: {fileID: 718822056910145943, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 718822056910145943, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-    - target: {fileID: 718822056910145943, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializationData.SerializedFormat
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 776078161651820081, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -712,6 +700,11 @@ PrefabInstance:
       objectReference: {fileID: 8377627374351560427}
     - target: {fileID: 909989119964988658, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
+      propertyPath: clientVariableName
+      value: particleP
+      objectReference: {fileID: 0}
+    - target: {fileID: 909989119964988658, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 0}
@@ -720,10 +713,20 @@ PrefabInstance:
       propertyPath: serializationData.SerializedFormat
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1011746221061329327, guid: 77f3560fbb72a7c49be205f584057102,
+    - target: {fileID: 997440298917683093, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
+      propertyPath: SliderClient
+      value: 
+      objectReference: {fileID: 8377627374351560427}
+    - target: {fileID: 997440298917683093, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 997440298917683093, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: serializationData.SerializedFormat
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1343119908888017265, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -744,31 +747,6 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.SerializedFormat
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1386063775700084484, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1386063775700084484, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1422952639956194626, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 240
-      objectReference: {fileID: 0}
-    - target: {fileID: 1422952639956194626, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -32
-      objectReference: {fileID: 0}
-    - target: {fileID: 1422952639956194626, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 1732122670298836705, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -820,12 +798,6 @@ PrefabInstance:
       propertyPath: serializationData.SerializedFormat
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2355547547078510794, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializedProgramAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
-        type: 2}
     - target: {fileID: 2409539156560795583, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -841,10 +813,15 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2701047017432034148, guid: 77f3560fbb72a7c49be205f584057102,
+    - target: {fileID: 2444459392572843162, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2444459392572843162, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3080154307955313724, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -881,11 +858,6 @@ PrefabInstance:
       propertyPath: serializationData.SerializedFormat
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3579348019946590473, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_Name
-      value: MomentumSpread
-      objectReference: {fileID: 0}
     - target: {fileID: 3691332465706114584, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: serializedProgramAsset
@@ -901,21 +873,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3903476435412448118, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
-      objectReference: {fileID: 0}
-    - target: {fileID: 4116467805367512019, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
-      objectReference: {fileID: 0}
-    - target: {fileID: 4265431727383584047, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_Name
-      value: lblSitWidth
       objectReference: {fileID: 0}
     - target: {fileID: 4351858789326044313, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -947,17 +904,6 @@ PrefabInstance:
       propertyPath: serializationData.SerializedFormat
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4497474544374030521, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializedProgramAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f84072b1dfa64c42a17dd321a2abcc2,
-        type: 2}
-    - target: {fileID: 4614849146789118605, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_Name
-      value: LblGratingSettings
-      objectReference: {fileID: 0}
     - target: {fileID: 4833973687738274642, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: m_Name
@@ -972,11 +918,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5208462161067862165, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 5318396936335052933, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -1002,11 +943,6 @@ PrefabInstance:
         type: 3}
       propertyPath: serializationData.SerializedFormat
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5391953068057220891, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 5896897687106409164, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
@@ -1036,6 +972,21 @@ PrefabInstance:
     - target: {fileID: 6130908587491487661, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: serializationData.SerializedFormat
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6228012294919311954, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6228012294919311954, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6228012294919311954, guid: 77f3560fbb72a7c49be205f584057102,
+        type: 3}
+      propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6791376032473646854, guid: 77f3560fbb72a7c49be205f584057102,
@@ -1158,12 +1109,6 @@ PrefabInstance:
       propertyPath: serializationData.SerializedFormat
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6987946013352779954, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: serializedProgramAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: d8391c8cf301ebf4cbe903f03dddc062,
-        type: 2}
     - target: {fileID: 7034474281600264234, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -1185,32 +1130,12 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8247443117780088235, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247443117780088235, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8247443117780088235, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8310347518342382364, guid: 77f3560fbb72a7c49be205f584057102,
         type: 3}
       propertyPath: serializedProgramAsset
       value: 
       objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
         type: 2}
-    - target: {fileID: 8509460069264371185, guid: 77f3560fbb72a7c49be205f584057102,
-        type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
-      value: 1801810542
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1231,6 +1156,18 @@ MonoBehaviour:
 --- !u!114 &2014511125078716099 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4351858789326044313, guid: 77f3560fbb72a7c49be205f584057102,
+    type: 3}
+  m_PrefabInstance: {fileID: 2850800223177085530}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa412dc0e73a76849ad79c183efeaf21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3046558807858007503 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 997440298917683093, guid: 77f3560fbb72a7c49be205f584057102,
     type: 3}
   m_PrefabInstance: {fileID: 2850800223177085530}
   m_PrefabAsset: {fileID: 0}

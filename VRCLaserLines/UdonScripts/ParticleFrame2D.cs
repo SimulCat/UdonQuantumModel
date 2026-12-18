@@ -8,7 +8,7 @@ using VRC.Udon;
 public class ParticleFrame2D : UdonSharpBehaviour
 {
     [SerializeField]
-    private UdonLineArray laserLines; // Array of UdonLineArray components to draw the frame
+    private UdonLineArray myLineArray; // Array of UdonLineArray components to draw the frame
     [SerializeField]
     private Vector3 simSize = new Vector3(3.84f, 1.96f, 0.5f); // Size of the simulation area in meters
     [SerializeField]
@@ -62,8 +62,8 @@ public class ParticleFrame2D : UdonSharpBehaviour
     private void initFrame()
     {
         {
-            if (laserLines != null)
-                laserLines.LineScale = worldScale / 10f;
+            if (myLineArray != null)
+                myLineArray.LineScale = worldScale / 10f;
             if (!sizeChanged && !slitsChanged)
                 return; // No changes to apply, exit early
 
@@ -127,9 +127,9 @@ public class ParticleFrame2D : UdonSharpBehaviour
             }
             slitsChanged = false;
             sizeChanged = false;
-            if (laserLines != null)
+            if (myLineArray != null)
             {
-                laserLines.LineVertices = lineVertices;
+                myLineArray.LineVertices = lineVertices;
             }
         }
     }

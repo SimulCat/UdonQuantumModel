@@ -50,7 +50,15 @@ public class ParticleFrame2D : UdonSharpBehaviour
             }
         }
     }
+
+    [SerializeField]
     private Vector3[] lineVertices;
+   // [SerializeField]
+   // private int visibleBarCount = 0;
+   // [SerializeField]
+   // int visibleSlitCount = 0;
+   // [/SerializeField]
+   // private float SideBarLength = 0;
     private void initFrame()
     {
         {
@@ -59,13 +67,37 @@ public class ParticleFrame2D : UdonSharpBehaviour
             if (!sizeChanged && !slitsChanged)
                 return; // No changes to apply, exit early
 
-            int lineCount = 4;
             float scaledSlitWidth = slitWidth / simScale;
             float scaledSlitPitch = slitPitch / simScale;
             float scaledSlitOffset = slitOffset / simScale;
-            int gratingLines = (scaledSlitOffset > 0 && slitCount > 0) ? slitCount + 1 : 0;
-            lineVertices = new Vector3[(lineCount + gratingLines) * 2];
+            // Calculate number if visible bars
+            bool slitsCentred = (slitCount % 2) == 1;
+            int maxVisibleBars = 0;
+            if (slitsCentred)
+            {
+                maxVisibleBars = 2 * Mathf.FloorToInt((SimSize.y + scaledSlitWidth) / (2*scaledSlitPitch));
+            }
+            else
+            {
+                maxVisibleBars = 1 + 2* Mathf.FloorToInt((SimSize.y + scaledSlitWidth - scaledSlitPitch) / (2*scaledSlitPitch));
+            }
+            int visibleBars = Mathf.Min(Mathf.Max(slitCount - 1,1), maxVisibleBars);
+          
+            int visibleSlits = Mathf.Min(slitCount, visibleBars +  1 );
+
+            int gratingLines = visibleBars;
+            float visGratingWidth = (visibleSlits - 1) * scaledSlitPitch + scaledSlitWidth;
+
             Vector2 halfDims = simSize / 2;
+            // Fit grating inside side bars 
+            // Edd end lines
+            float halfGratingWidth = visGratingWidth * 0.5f;
+            float slitPos = -halfDims.x + scaledSlitOffset;
+            float sideBarLength = simSize.y * 0.5f - halfGratingWidth;
+            bool hasSidebars = (sideBarLength > 0.001f);
+            
+            lineVertices = new Vector3[(4 + gratingLines + (hasSidebars ? 2 : 0)) * 2];
+
             int v = 0;
             lineVertices[v++] = new Vector3(-halfDims.x, -halfDims.y, 0);
             lineVertices[v++] = new Vector3(halfDims.x, -halfDims.y, 0);
@@ -77,30 +109,16 @@ public class ParticleFrame2D : UdonSharpBehaviour
             lineVertices[v++] = new Vector3(halfDims.x, halfDims.y, 0);
             if (gratingLines > 0)
             {
-                int nSlits = slitCount;
-                if (scaledSlitWidth > simSize.y)
-                    nSlits = 1;
-                else
+                if (hasSidebars)
                 {
-                    int nMax = Mathf.FloorToInt((simSize.y - scaledSlitWidth) / scaledSlitPitch) + 1;
-                    nSlits = Mathf.Min(nSlits, nMax);
+                    lineVertices[v++] = new Vector3(slitPos, -halfDims.y, 0);
+                    lineVertices[v++] = new Vector3(slitPos, -halfDims.y + sideBarLength, 0);
+                    lineVertices[v++] = new Vector3(slitPos, halfDims.y, 0);
+                    lineVertices[v++] = new Vector3(slitPos, halfDims.y - sideBarLength, 0);
                 }
-                float gratingWidth = (nSlits - 1) * scaledSlitPitch + scaledSlitWidth;
-                if (gratingWidth > simSize.y)
-                {
-                    gratingWidth = simSize.y;
-                }
-                // Edd end lines
-                float halfGratingWidth = gratingWidth * 0.5f;
-                float slitPos = -halfDims.x + scaledSlitOffset;
-                float sideBarLength = simSize.y * 0.5f - halfGratingWidth;
-                lineVertices[v++] = new Vector3(slitPos, -halfDims.y, 0);
-                lineVertices[v++] = new Vector3(slitPos, -halfDims.y + sideBarLength, 0);
-                lineVertices[v++] = new Vector3(slitPos, halfDims.y, 0);
-                lineVertices[v++] = new Vector3(slitPos, halfDims.y - sideBarLength, 0);
                 float barStart = -halfDims.y + sideBarLength + scaledSlitWidth;
                 float barLength = (scaledSlitPitch - scaledSlitWidth);
-                for (int i = 1; i < nSlits; i++)
+                for (int i = 0; i < visibleBars; i++)
                 {
                     lineVertices[v++] = new Vector3(slitPos, barStart, 0);
                     lineVertices[v++] = new Vector3(slitPos, barStart + barLength, 0);

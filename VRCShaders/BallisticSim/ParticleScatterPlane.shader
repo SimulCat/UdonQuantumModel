@@ -196,8 +196,9 @@ Shader "Murpheus/Ballistic/Particle Scattering Plane"
                 int continuous = (int)hasPulse == 0;
                 float pulseDuration = hasPulse * _PulseWidth;
                 float pulseMax = hasPulse * _PulseWidthMax;
+                float vMin = (1 - _SpeedRange)*particleV;
                 float voffset = 1 + (_SpeedRange * invPi * asin(speedHash));
-                float cyclePeriod = (maxDiagonalDistance/particleV) + pulseMax;
+                float cyclePeriod = (maxDiagonalDistance/vMin) + pulseMax;
 
                 // Divide time by period to get fraction of the cycle.
                 float cycles = ((_Play * _Time.y + (1-_Play)*_PauseTime)-_BaseTime)/cyclePeriod;

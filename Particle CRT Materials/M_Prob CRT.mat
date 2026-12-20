@@ -93,7 +93,7 @@ Material:
     - _OcclusionStrength: 1
     - _OutputRaw: 1
     - _Parallax: 0.02
-    - _ParticleP: 24.69746
+    - _ParticleP: 40
     - _Phase: 0
     - _SamplesPerSlit: 7.2
     - _Scale: 2
@@ -108,10 +108,10 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
-    - _Visibility: 1.9465955
+    - _Visibility: 1
     - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 1, g: 0.7684405, b: 0, a: 1}
+    - _Color: {r: 0, g: 0.59721047, b: 1, a: 1}
     - _ColorFlow: {r: 0.38431373, g: 1, b: 0.54509807, a: 1}
     - _ColorNeg: {r: 0, g: 0.12161077, b: 0.3301887, a: 1}
     - _ColorVel: {r: 1, g: 0.44313726, b: 0, a: 1}

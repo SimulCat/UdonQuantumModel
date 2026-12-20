@@ -83,7 +83,7 @@ Material:
     - _GratingDistance: 0.5
     - _GratingOffset: 0
     - _MapMaxP: 50
-    - _MarkerScale: 4.48
+    - _MarkerScale: 6.6
     - _MaxParticleP: 50
     - _MaxScale: 5
     - _MaxVelocity: 1.5
@@ -97,7 +97,7 @@ Material:
     - _Play: 1
     - _PulseWidth: 1
     - _PulseWidthMax: 1.5
-    - _Scale: 1
+    - _Scale: 0.55
     - _SlitCount: 2
     - _SlitPitch: 0.16
     - _SlitWidth: 0.064
@@ -114,3 +114,4 @@ Material:
     - _Color: {r: 0, g: 1, b: 0.93238735, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

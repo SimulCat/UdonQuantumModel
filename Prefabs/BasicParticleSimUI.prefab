@@ -512,7 +512,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 526239822566594725, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 556973828877097093, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -637,7 +637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1394787884667634880, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 1617976539454088450, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -667,14 +667,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2352802718438681470, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 2452618551638553606, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
       propertyPath: serializedProgramAsset
       value: 
-      objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
+      objectReference: {fileID: 11400000, guid: d8391c8cf301ebf4cbe903f03dddc062,
         type: 2}
     - target: {fileID: 2533828171995775665, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
@@ -698,7 +698,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3555406916003488887, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 3577847660596811688, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -709,14 +709,14 @@ PrefabInstance:
         type: 2}
     - target: {fileID: 3723673373518268258, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 3784055987495339336, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
       propertyPath: serializedProgramAsset
       value: 
-      objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
+      objectReference: {fileID: 11400000, guid: d8391c8cf301ebf4cbe903f03dddc062,
         type: 2}
     - target: {fileID: 3866048356149626560, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
@@ -745,7 +745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4275949348253157092, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 4783230949230497822, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -775,7 +775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4921842936850816689, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 5244697750013822876, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -800,7 +800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5444382611689197862, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 5655688476724547499, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -815,14 +815,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5734041746885878676, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 6247959578829686701, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
       propertyPath: serializedProgramAsset
       value: 
-      objectReference: {fileID: 11400000, guid: f6879856c78819d4da7cfea18858e59b,
+      objectReference: {fileID: 11400000, guid: d8391c8cf301ebf4cbe903f03dddc062,
         type: 2}
     - target: {fileID: 6387509754628046477, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
@@ -839,11 +839,11 @@ PrefabInstance:
         type: 3}
       propertyPath: serializedProgramAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 9e9a0b909e560524599139599f625019,
+      objectReference: {fileID: 11400000, guid: e2b29522494dbb24586794265c54244a,
         type: 2}
     - target: {fileID: 7297907816300629659, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 7335315837559352689, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -878,12 +878,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8175892986458576239, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 8354306478915302747, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 8927210452731755302, guid: d2d150092d5c50d48afe4cfa23d6526d,
@@ -913,7 +913,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9080582698437980749, guid: d2d150092d5c50d48afe4cfa23d6526d,
         type: 3}
-      propertyPath: m_ActiveFontFeatures.Array.data[0]
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
     m_RemovedComponents: []

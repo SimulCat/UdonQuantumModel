@@ -142,14 +142,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<line-height=250%><size=120%><align=\"center\"><b>3D Quantum Scattering</b></align></line-height></size>\r\nThis
-    simulation emulates quantum particle scattering through a 2D pattern of slits
-    in a screen by utilising a model of quantum scattering published in 2010 by Prof.
-    Carolyne Van Vliet.\r\n\r\nThe simulation settings and dimensions are based on
-    the Bach-Pope 2012 electron-scattering experiment, scaled up by 1000x so that
-    1\xB5m becomes 1mm in the simulation, while Planck's constant is increased by
-    500 to enlarge the resulting fringe patterns.\r\n\r\nThe electron energies used
-    for the simulation correspond to (16-80 Volts), resulting in an electron momentum
-    of 2 to 5 x10 <sup>-24</sup> N \xB7 s."
+    simulation emulates quantum particle scattering through a 2D array of slits by
+    utilising a model of quantum scattering published in 2010 by Prof. Carolyne Van
+    Vliet.\r\n\r\nThe simulation settings and dimensions are based on the Bach-Pope
+    2012 electron-scattering experiment, scaled up by 1000x so that 1\xB5m becomes
+    1mm in the simulation, while Planck's constant is increased by 500 to enlarge
+    the resulting fringe patterns.\r\n\r\nThe electron energies used for the simulation
+    correspond to (16-80 Volts), resulting in an electron momentum of 2 to 5 x10
+    <sup>-24</sup> N \xB7 s."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

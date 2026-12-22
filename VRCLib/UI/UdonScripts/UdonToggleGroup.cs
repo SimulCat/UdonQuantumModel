@@ -47,6 +47,14 @@ public class UdonToggleGroup : UdonSharpBehaviour
         get => iamOwner;
     }
 
+    public string ClientVariable
+    {
+        get => clientVariable;
+        set
+        {
+            clientVariable = value;
+        }
+    }
     private void ReviewOwnerShip()
     {
         iamOwner = Networking.IsOwner(this.gameObject);

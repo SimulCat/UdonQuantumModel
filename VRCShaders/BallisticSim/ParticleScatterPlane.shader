@@ -1,4 +1,4 @@
-Shader "Murpheus/Ballistic/Particle Scattering Plane"
+Shader "Murpheus/Ballistic/Particle Scattering 2D"
 {
     Properties
     {

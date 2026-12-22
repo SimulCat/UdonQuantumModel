@@ -79,7 +79,11 @@ public class UdonSlider : UdonSharpBehaviour
     public string ClientVariableName
     {
         get => clientVariableName;
-        set => clientVariableName = value;
+        set
+        {
+            clientVariableName = value;
+            iHaveClientVar = (SliderClient != null) && (!string.IsNullOrEmpty(clientVariableName));
+        }
     }
     public void SetValue(float value)
     {

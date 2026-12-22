@@ -177,9 +177,9 @@ float4 fragShadow(v2f_customrendertexture i) : SV_Target
     int result = postionInsideAperture(_SlitCount,_SlitPitch,_SlitWidth,pixPos.x);
     result *= postionInsideAperture(_RowCount,_RowPitch,_SlitHeight,pixPos.y);
 
-    //float3 col = _Color.rgb*result;
-    float3 col = (float3)(result,result,result);
-    return float4(col,result*_Visibility);
+    float3 col = _Color.rgb*result*_Visibility;
+    //float3 col = (float3)(result,result,result);
+    return float4(col,result+0.03);
 }
 
 float4 frag(v2f_customrendertexture i) : SV_Target
@@ -215,8 +215,9 @@ float4 frag(v2f_customrendertexture i) : SV_Target
     }
 
     resultX *= resultY;
-
-    return float4(resultX,resultX,resultX,(resultX+0.03)*_Visibility);
+    
+    //resultX*=1.25;
+    return float4(resultX*_Color.rgb,(resultX*2+0.03)*_Visibility);
 }
 
 ENDCG

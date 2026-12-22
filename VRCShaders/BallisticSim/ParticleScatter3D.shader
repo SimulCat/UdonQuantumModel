@@ -45,7 +45,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 3D"
         // x,y,z count of array w= total.
         _ArrayDimension("Array Dimension", Vector) = (128,80,1,10240)
         _MarkerScale ("Marker Scale", Range(0.01,10)) = 1
-        _Scale("Demo Scale",Range(1.0,10.0)) = 1
+        _Scale("Scale",Range(1.0,10.0)) = 1
         // Play Control
         _BaseTime("Base Time Offset", Float)= 0
         _PauseTime("Time Paused",Float) = 0

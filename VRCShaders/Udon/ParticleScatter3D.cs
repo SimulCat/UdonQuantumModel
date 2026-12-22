@@ -17,7 +17,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
     GratingModel slitModel;
     [SerializeField]
     Transform screenModelXfrm;
-    // [SerializeField]
+    [SerializeField]
     UdonBehaviour laserModel;
 
     [Header("Simulation Components")]
@@ -56,6 +56,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
     private Vector3 particleMeshSize = new Vector3(5f, 2f, 1f);
     [SerializeField]
     private Vector2 screenWidthHeight = new Vector2(2f, 2f);
+    [SerializeField] float simulationScale = 1f;
     [Header("Grating Configuration & Scale")]
     [SerializeField]
     float slitWidthUnitScale = 10000f; // Scale factor from Unity units to experiment units (mm)
@@ -68,7 +69,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
     [SerializeField, Tooltip("Distance from source to grating")]
     private float gratingDistance = 0;
     [SerializeField, FieldChangeCallback(nameof(ScreenDistance)), Tooltip("Distance from grating to screen")]
-    private float screenDistance = 7f;
+    float screenDistance = 7f;
     [SerializeField, UdonSynced, FieldChangeCallback(nameof(RowCount)), Range(1, 17)]
     private int rowCount = 1;
     [SerializeField, UdonSynced, FieldChangeCallback(nameof(SlitCount)), Range(1, 17)]
@@ -116,6 +117,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
     [SerializeField, Tooltip("Particle run state"), FieldChangeCallback(nameof(ParticlePlayState))] 
     public int particlePlayState = 1;
     [SerializeField] private SyncedToggle togPulseParticles;
+    [SerializeField] private SyncedToggle togUseQuantum;
 
     [SerializeField] private UdonSlider pulseWidthSlider;
     [SerializeField] private UdonSlider speedRangeSlider;
@@ -126,7 +128,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
     [SerializeField] private UdonSlider slitPitchSlider;
     [SerializeField] private UdonSlider rowPitchSlider;
     [SerializeField] private UdonSlider screenDistanceSlider;
-    [Tooltip("Exaggerate/Suppress Beam Particle Size"), SerializeField, Range(0.01f, .1f), FieldChangeCallback(nameof(ParticleSize))] float particleSize = 0.15f;
+    [Tooltip("Exaggerate/Suppress Beam Particle Size"), SerializeField, Range(0.03f, 0.3f), FieldChangeCallback(nameof(ParticleSize))] float particleSize = 0.125f;
     public UdonSlider particleSizeSlider;
 
     private float ParticleSize
@@ -324,7 +326,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
                 rowUnitScale = 1e3f;
                 slitWidthDisplayUnits = "μm";
                 gratingDisplayUnits = "μm";
-                PlanckIndex = 6;
+                PlanckIndex = 5;
                 NominalParticleP = 4.36f; // 4.36 yocto Newton-Seconds Electron 64V
                 molecularWeight = 0.00054858f; // Electron mass in AMU
                 break;
@@ -340,6 +342,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
         {
             screenDistanceSlider.SliderUnit = distanceUnits;
             screenDistanceSlider.DisplayScale = distanceScale; // Display in millimetres
+            screenDistanceSlider.SetValue(screenDistance);
         }
         if (slitWidthSlider != null)
         {
@@ -575,7 +578,6 @@ public class ParticleScatter3D : UdonSharpBehaviour
         get => screenDistance;
         set
         {
-            value = Mathf.Clamp(value, gratingDistance + 1.5f, particleMeshSize.x);
             screenDistance = value;
             if (matParticleFlow != null)
                 matParticleFlow.SetFloat("_ScreenDistance", screenDistance);
@@ -826,7 +828,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
             if (probabilityScreen != null)
                probabilityScreen.LaserColour = displayColor;
             if (laserModel != null)
-                laserModel.SetProgramVariable("LaserColor", displayColor);
+                laserModel.SetProgramVariable("laserColor", displayColor);
         }
     }
 
@@ -885,7 +887,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
         float prob;
         float planckScaled = h * PlanckScale * SItoSimMomentum;
         float pi_div_h = Mathf.PI/planckScaled; // Assume h = 1 for simplicity, so pi_div_h = π
-        //Debug.Log(string.Format("{0} generateSamples: maxP (yNs)={5} pi_div_h {1} s={2} widthSI={3} pitchSI={4}", gameObject.name, pi_div_h, apertureCount, apertureWidthSI, aperturePitchSI, maxP));
+        //Debug.Log(string.Format("{0} generateSamples: maxP (yN·s)={5} pi_div_h {1} s={2} widthSI={3} pitchSI={4}", gameObject.name, pi_div_h, apertureCount, apertureWidthSI, aperturePitchSI, maxP));
         float probIntegralSum = 0;
         float maxDistributionP = (10 * planckScaled) / apertureWidthSI;
         //Debug.Log(string.Format("{0} generateSamples: planckScaled={1} maxDistributionP={2}", gameObject.name, planckScaled, maxDistributionP));
@@ -1054,6 +1056,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
                 matParticleFlow.SetInteger("_RowCount", rowCount);
                 matParticleFlow.SetFloat("_RowPitch", rowPitch);
                 matParticleFlow.SetFloat("_SlitHeight", slitHeight);
+                matParticleFlow.SetFloat("_Scale", simulationScale);
             }
             if (matProbCRT != null)
             {
@@ -1083,45 +1086,51 @@ public class ParticleScatter3D : UdonSharpBehaviour
         shaderBaseTimeNet = Networking.GetServerTimeInMilliseconds() * 0.001f;
         shaderPauseTimeNet = shaderBaseTimeNet;
 
+        if (togUseQuantum != null)
+        {
+            togUseQuantum.IsBoolean = true;
+            togUseQuantum.SetState(useQuantumScatter);
+            togUseQuantum.ClientVariableName = "useQuantumScatter";
+        }
         if (togPulseParticles != null)
         {
             togPulseParticles.IsBoolean = true;
             togPulseParticles.SetState(pulseParticles);
-            togPulseParticles.ClientVariableName = nameof(pulseParticles);
+            togPulseParticles.ClientVariableName = "pulseParticles";
         }
         if (particleSizeSlider != null)
         {
             particleSizeSlider.DisplayInteger = false;
             particleSizeSlider.SliderUnit = "x";
             particleSizeSlider.DisplayScale = 10f; // Display in millimetres
-            particleSizeSlider.ClientVariableName = nameof(particleSize);
-            particleSize = Mathf.Clamp(particleSize, 0.01f, 0.1f);
-            particleSizeSlider.SetLimits(0.01f, 0.1f);
+            particleSizeSlider.ClientVariableName = "particleSize";
+            particleSize = Mathf.Clamp(particleSize, 0.03f, 0.3f);
+            particleSizeSlider.SetLimits(0.03f, 0.3f);
             particleSizeSlider.SetValue(particleSize);
         }
 
         if (slitWidthSlider != null)
         {
-            slitWidthSlider.ClientVariableName = nameof(slitWidth);
+            slitWidthSlider.ClientVariableName = "slitWidth";
             slitWidthSlider.DisplayInteger = true;
             slitWidthSlider.Interactable = true;
         }
         if (slitHeightSlider != null)
         {
-            slitHeightSlider.ClientVariableName = nameof(slitHeight);
+            slitHeightSlider.ClientVariableName = "slitHeight";
             slitHeightSlider.DisplayInteger = true;
             slitHeightSlider.Interactable = true;
         }
         if (slitPitchSlider != null)
         {
             slitPitchSlider.DisplayInteger = true;
-            slitPitchSlider.ClientVariableName = nameof(slitPitch);
+            slitPitchSlider.ClientVariableName = "slitPitch";
             slitPitchSlider.Interactable = true;
         }
         if (rowPitchSlider != null)
         {
             rowPitchSlider.DisplayInteger = true;
-            rowPitchSlider.ClientVariableName = nameof(rowPitch);
+            rowPitchSlider.ClientVariableName = "rowPitch";
             rowPitchSlider.Interactable = true;
         }
 
@@ -1131,16 +1140,16 @@ public class ParticleScatter3D : UdonSharpBehaviour
         {
             speedRangeSlider.SliderUnit = "%";
             speedRangeSlider.DisplayScale = 1f;
-            speedRangeSlider.ClientVariableName = nameof(speedRange);
+            speedRangeSlider.ClientVariableName = "speedRange";
             speedRangeSlider.SetLimits(0, 50);
             speedRangeSlider.SetValue(speedRange);
             speedRangeSlider.Interactable = true;
         }
         if (momentumSlider != null)
         {
-            momentumSlider.SliderUnit = "yNs";
+            momentumSlider.SliderUnit = "yN·s";
             momentumSlider.DisplayScale = nominalParticleP;
-            momentumSlider.ClientVariableName = nameof(particleP);
+            momentumSlider.ClientVariableName = "particleP";
             momentumSlider.SetLimits(minParticleP, maxParticleP);
             momentumSlider.SetValue(particleP);
             momentumSlider.Interactable = true;
@@ -1149,7 +1158,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
         {
             pulseWidthSlider.SliderUnit = "s";
             pulseWidthSlider.DisplayScale = 1f; // Display in seconds
-            pulseWidthSlider.ClientVariableName = nameof(pulseWidth);
+            pulseWidthSlider.ClientVariableName = "pulseWidth";
             pulseWidthSlider.SetLimits(0.1f, 2f);
             pulseWidthSlider.SetValue(pulseWidth);
             pulseWidthSlider.Interactable = pulseParticles;
@@ -1158,7 +1167,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
         {
             screenDistanceSlider.SliderUnit = "m";
             screenDistanceSlider.DisplayScale = 1f; // Display in metres
-            screenDistanceSlider.ClientVariableName = nameof(screenDistance);
+            screenDistanceSlider.ClientVariableName = "screenDistance";
             screenDistanceSlider.SetLimits(gratingDistance + 1.5f, ParticleMeshSize.x - 1);
             screenDistanceSlider.SetValue(screenDistance);
             screenDistanceSlider.Interactable = true;
@@ -1188,6 +1197,7 @@ public class ParticleScatter3D : UdonSharpBehaviour
         if (togGroupPlayPause != null)
         {
             togGroupPlayPause.SetActiveValue(particlePlayState);
+            togGroupPlayPause.ClientVariable = "particlePlayState";
         }
     }
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: GiantLaser
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: beb0f5e16dc431648bbed452493ecb00,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 9cbc3b1426a71684d82b65e539d304cf,
     type: 2}
   udonAssembly: 
   assemblyError: 

@@ -59,7 +59,7 @@ public class SyncedToggle : UdonSharpBehaviour
         set
         {
             syncedState = value;
-            if (toggle != null && toggle.isOn != value)
+            if (toggle.isOn != value)
                 toggle.SetIsOnWithoutNotify(value);
             if (reportedState != value)
             {
@@ -125,6 +125,7 @@ public class SyncedToggle : UdonSharpBehaviour
             if (toggle.isOn != syncedState)
                 toggle.SetIsOnWithoutNotify(syncedState);
         }
+        reportedState = syncedState;
         isEnabled = true;
     }
 
@@ -132,11 +133,6 @@ public class SyncedToggle : UdonSharpBehaviour
     void Start()
     {
         locallyOwned = Networking.IsOwner(gameObject);
-        if (toggle != null)
-        {
-            if (toggle.isOn != syncedState)
-                toggle.SetIsOnWithoutNotify(syncedState);
-        }
         SyncedState = syncedState;
     }
 }

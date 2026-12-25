@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SyncedTween
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: d4c87474dfddaea449bdf5d5767a109e,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 46bbb8cb71c9dab48961ce3e67b6229e,
     type: 2}
   udonAssembly: 
   assemblyError: 

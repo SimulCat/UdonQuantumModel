@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SyncedSlider
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: cb597c604ccf8594e9c9a429f76431ad,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: f06b406725663254fbb6c9b0264a02d4,
     type: 2}
   udonAssembly: 
   assemblyError: 

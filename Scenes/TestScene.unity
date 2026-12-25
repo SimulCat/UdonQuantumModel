@@ -452,6 +452,11 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1029834230829541492, guid: 59d9ea111c9f86b499fd539aacc26884,
+        type: 3}
+      propertyPath: m_IsOn
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1123016493426463470, guid: 59d9ea111c9f86b499fd539aacc26884,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -1425,7 +1430,7 @@ PrefabInstance:
     - target: {fileID: 5277036856233436443, guid: d23f60950e9997a4d8c91027da438899,
         type: 3}
       propertyPath: m_Name
-      value: SlitExperimentDemo
+      value: SlitExperiment2D
       objectReference: {fileID: 0}
     - target: {fileID: 5345835929777600069, guid: d23f60950e9997a4d8c91027da438899,
         type: 3}

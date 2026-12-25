@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SyncedIncDec
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 9e9a0b909e560524599139599f625019,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: e2b29522494dbb24586794265c54244a,
     type: 2}
   udonAssembly: 
   assemblyError: 

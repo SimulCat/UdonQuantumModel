@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: ProbabilityScreen
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: e92d318e087c26a42947e98413347c61,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 079276d426c7b3d40951389ea5dd919b,
     type: 2}
   udonAssembly: 
   assemblyError: 

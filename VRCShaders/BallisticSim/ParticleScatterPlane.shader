@@ -13,6 +13,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
         _SlitWidth("Slit Width", float) = 0.05
         _BeamWidth("Beam Width", float) = 1
         _GratingDistance("Grating X Offset", float) = 0
+        _ReflectAtGrating("Reflect at Grating", Integer) = 0
 
         _ParticleP("Particle Momentum", float) = 1
         _MinParticleP("Min Momentum", float) = 1
@@ -91,6 +92,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
             float _SlitWidth;
             float _BeamWidth;
             float _GratingDistance;
+            int _ReflectAtGrating;
             float _ParticleP;
             float _MinParticleP;
             float _MaxParticleP;
@@ -163,7 +165,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float startPosY =  (_GratingDistance > 0.00001) ? (beamWidth * startHash) : slitCenter + (startHash * slitWidth);
                 float normPos = frac((startPosY-gratingLeftEdge)/slitPitch)*slitPitch;
                 // check if particle y pos is valid;
-                bool validPosY = (startPosY >= gratingLeftEdge) && (startPosY <= (-gratingLeftEdge)) && (normPos <= slitWidth);
+                bool passesGrating = (startPosY >= gratingLeftEdge) && (startPosY <= (-gratingLeftEdge)) && (normPos <= slitWidth);
                 //(0.0 > (frac((rightEdge - startPosY)/slitPitch)*slitPitch + slitWidth));
 
 
@@ -207,15 +209,17 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float postGratingDist = max(0.0,trackDistance-gratingDistance);
                 float preGratingDist = min(gratingDistance,trackDistance);
 
-                float2 startPos = float2(preGratingDist-(localGridCentre.x),startPosY);
+                float2 preGratingPos = float2(preGratingDist-(localGridCentre.x),startPosY);
                 float momentumHash = RandomRange(2, idHash);
                 float particleP = _ParticleP*voffset;
                 float momentumFrac = (particleP - _MinParticleP)/(_MaxParticleP-_MinParticleP);
                 float3 sample = scatterDirection(particleP,momentumHash-1.0);
-                float2 particlePosXY = startPos + sample.xy*postGratingDist;
-                validPosY = validPosY || (trackDistance <= gratingDistance);
-                int  posIsInside = (int)(validPosY)*floor(sample.z)*int((abs(particlePosXY.x) < localGridCentre.x) && (abs(particlePosXY.y) <= localGridCentre.y));
-               
+                sample.x *= ((_ReflectAtGrating > 0) && (!passesGrating)) ? -1 : 1;
+                float2 particlePosXY = preGratingPos + sample.xy*postGratingDist;
+                bool validPos = passesGrating || (_ReflectAtGrating > 0) || (trackDistance <= gratingDistance);
+
+                int  posIsInside = (int)(validPos)*floor(sample.z)*int((abs(particlePosXY.x) < localGridCentre.x) && (abs(particlePosXY.y) <= localGridCentre.y));
+
                 // Check inside bounding box
                 particlePosXY = posIsInside*particlePosXY + (1-posIsInside)*triCentreInMesh.xy;
 

@@ -69,6 +69,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints:
     - _Play: 1
+    - _ReflectAtGrating: 1
     - _SlitCount: 2
     m_Floats:
     - _BaseTime: 0
@@ -80,7 +81,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _GratingDistance: 0.5
+    - _GratingDistance: 1
     - _GratingOffset: 0
     - _MapMaxP: 50
     - _MarkerScale: 6.6

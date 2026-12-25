@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: UdonLineStrip
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 82b9c84921835324fa7853cb711c383a,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: cdd156bd3c10529449181a65852a1faf,
     type: 2}
   udonAssembly: 
   assemblyError: 

@@ -81,7 +81,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _GratingDistance: 249.99998
+    - _GratingDistance: 749.99994
     - _GratingOffset: 0
     - _Lambda: 0
     - _LambdaPx: 30
@@ -108,7 +108,7 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
-    - _Visibility: 1
+    - _Visibility: 4.734925
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 0, g: 0.59721047, b: 1, a: 1}

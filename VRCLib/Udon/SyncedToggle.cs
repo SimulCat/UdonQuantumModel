@@ -20,6 +20,7 @@ public class SyncedToggle : UdonSharpBehaviour
     private int toggleIndex = -1;
     [SerializeField,UdonSynced,FieldChangeCallback(nameof(SyncedState))]
     private bool syncedState = false;
+    private bool reportedState = false;
     private VRCPlayerApi player;
     private bool locallyOwned = false;
 
@@ -51,21 +52,26 @@ public class SyncedToggle : UdonSharpBehaviour
     }
     public bool SyncedState
     {
-        get 
-        { 
-            return syncedState; 
+        get
+        {
+            return syncedState;
         }
-        set 
+        set
         {
             syncedState = value;
             if (toggle != null && toggle.isOn != value)
                 toggle.SetIsOnWithoutNotify(value);
-            foreach (var udonClient in udonClients)
+            if (reportedState != value)
             {
-                if (udonClient != null)
+                reportedState = value;
+
+
+                foreach (var udonClient in udonClients)
                 {
-                    if (toggle != null && !string.IsNullOrEmpty(clientVariable))
+                    if (udonClient != null)
                     {
+                        if (toggle != null && !string.IsNullOrEmpty(clientVariable))
+                        {
                             if (isBoolean)
                                 udonClient.SetProgramVariable<bool>(clientVariable, syncedState);
                             else
@@ -76,15 +82,23 @@ public class SyncedToggle : UdonSharpBehaviour
                         }
                     }
                 }
-            RequestSerialization();
+                RequestSerialization();
+            }
         }
     }
     public void SetState(bool state)
     {
-        syncedState = state;
-        if (isEnabled && toggle != null)
+        if (isEnabled)
         {
-            if (toggle.isOn != state)
+            SyncedState = state;
+        }
+        else
+        {
+            if (toggle == null)
+                toggle = GetComponent<Toggle>();
+            syncedState = state;
+            reportedState = state;
+            if (toggle != null && toggle.isOn != state)
                 toggle.SetIsOnWithoutNotify(state);
         }
     }
@@ -103,7 +117,9 @@ public class SyncedToggle : UdonSharpBehaviour
     void OnEnable()
     {
         player = Networking.LocalPlayer;
-
+        locallyOwned = Networking.IsOwner(gameObject);
+        if (toggle == null)
+            toggle = GetComponent<Toggle>();
         if (toggle != null)
         {
             if (toggle.isOn != syncedState)
@@ -111,6 +127,7 @@ public class SyncedToggle : UdonSharpBehaviour
         }
         isEnabled = true;
     }
+
 
     void Start()
     {

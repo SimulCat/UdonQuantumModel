@@ -76,7 +76,7 @@ Material:
     m_Ints:
     - _RowCount: 1
     - _SamplesPerSlit: 16
-    - _SlitCount: 5
+    - _SlitCount: 2
     m_Floats:
     - _BeamWidth: 53.000004
     - _Brightness: 9
@@ -131,7 +131,7 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
-    - _Visibility: 0
+    - _Visibility: 22
     - _Wavelength: 1
     - _ZWrite: 1
     m_Colors:

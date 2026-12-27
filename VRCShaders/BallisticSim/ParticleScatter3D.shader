@@ -273,7 +273,8 @@ Shader "Murpheus/Ballistic/Particle Scattering 3D"
                 float pulseDuration = hasPulse * _PulseWidth;
                 float pulseMax = hasPulse * _PulseWidthMax;
                 float voffset = 1 + (_SpeedRange * invPi * asin(speedHash));
-                float cyclePeriod = (_ScreenDistance/particleV)*(1+_DwellPortion) + pulseMax;
+                float vMin = particleV * (1 - _SpeedRange);
+                float cyclePeriod = (_ScreenDistance/vMin)*(1+_DwellPortion) + pulseMax;
 
                 // Divide time by period to get fraction of the cycle.
                 float cycles = ((_Play * _Time.y + (1-_Play)*_PauseTime)-_BaseTime)/cyclePeriod;

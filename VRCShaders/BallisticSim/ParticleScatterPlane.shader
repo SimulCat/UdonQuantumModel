@@ -13,7 +13,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
         _SlitWidth("Slit Width", float) = 0.05
         _BeamWidth("Beam Width", float) = 1
         _GratingDistance("Grating X Offset", float) = 0
-        _ReflectAtGrating("Reflect at Grating", Integer) = 0
+        _SlitsReflect("Reflect at Slits", Integer) = 1
 
         _ParticleP("Particle Momentum", float) = 1
         _MinParticleP("Min Momentum", float) = 1
@@ -92,7 +92,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
             float _SlitWidth;
             float _BeamWidth;
             float _GratingDistance;
-            int _ReflectAtGrating;
+            int _SlitsReflect;
             float _ParticleP;
             float _MinParticleP;
             float _MaxParticleP;
@@ -199,7 +199,8 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float pulseDuration = hasPulse * _PulseWidth;
                 float pulseMax = hasPulse * _PulseWidthMax;
                 float voffset = 1 + (_SpeedRange * invPi * asin(speedHash));
-                float cyclePeriod = (maxDiagonalDistance/particleV) + pulseMax;
+                float vMin = particleV * (1 - _SpeedRange);
+                float cyclePeriod = (maxDiagonalDistance/vMin) + pulseMax;
 
                 // Divide time by period to get fraction of the cycle.
                 float cycles = ((_Play * _Time.y + (1-_Play)*_PauseTime)-_BaseTime)/cyclePeriod;
@@ -214,9 +215,9 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float particleP = _ParticleP*voffset;
                 float momentumFrac = (particleP - _MinParticleP)/(_MaxParticleP-_MinParticleP);
                 float3 sample = scatterDirection(particleP,momentumHash-1.0);
-                sample.x *= ((_ReflectAtGrating > 0) && (!passesGrating)) ? -1 : 1;
+                sample.x *= ((_SlitsReflect > 0) && (!passesGrating)) ? -1 : 1;
                 float2 particlePosXY = preGratingPos + sample.xy*postGratingDist;
-                bool validPos = passesGrating || (_ReflectAtGrating > 0) || (trackDistance <= gratingDistance);
+                bool validPos = passesGrating || (_SlitsReflect > 0) || (trackDistance <= gratingDistance);
 
                 int  posIsInside = (int)(validPos)*floor(sample.z)*int((abs(particlePosXY.x) < localGridCentre.x) && (abs(particlePosXY.y) <= localGridCentre.y));
 

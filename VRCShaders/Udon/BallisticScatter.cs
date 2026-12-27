@@ -46,6 +46,8 @@ public class BallisticScatter : UdonSharpBehaviour
 // Pulsed particles and speed range
     [SerializeField, FieldChangeCallback(nameof(PulseParticles))]
     private bool pulseParticles = false;
+    [SerializeField,FieldChangeCallback(nameof(SlitsReflect))]
+    private bool slitsReflect = false;
 
     [SerializeField, Range(0.01f, 1.5f), FieldChangeCallback(nameof(PulseWidth))]
     public float pulseWidth = 1f;        // particle Pulse width
@@ -106,6 +108,7 @@ public class BallisticScatter : UdonSharpBehaviour
     [SerializeField] UdonToggleGroup togPlayPauseStop;
     [SerializeField] SyncedToggle togProbability;
     [SerializeField] SyncedToggle togPulseParticles;
+    [SerializeField] SyncedToggle togSlitReflection;
     [SerializeField] UdonSlider particleSizeSlider;
     [SerializeField] UdonSlider probVizSlider;
     [SerializeField] UdonSlider pulseWidthSlider;
@@ -207,6 +210,17 @@ public class BallisticScatter : UdonSharpBehaviour
         {
             pulseParticles = value;
             reviewPulse();
+        }
+    }
+
+    private bool SlitsReflect
+    {
+        get => slitsReflect;
+        set
+        {
+            slitsReflect = value;
+            if (matParticleFlow != null)
+                matParticleFlow.SetInteger("_SlitsReflect", slitsReflect ? 1 : 0);
         }
     }
 
@@ -823,6 +837,12 @@ public class BallisticScatter : UdonSharpBehaviour
             togPulseParticles.ClientVariableName = "pulseParticles";
             togPulseParticles.SetState(pulseParticles);
         }
+        if (togSlitReflection != null)
+        {
+            togSlitReflection.IsBoolean = true;
+            togSlitReflection.ClientVariableName = "slitsReflect";
+            togSlitReflection.SetState(slitsReflect);
+        }
         if (particlePslider != null)
         {
             particlePslider.SetLimits(minParticleP, maxParticleP);
@@ -906,6 +926,7 @@ public class BallisticScatter : UdonSharpBehaviour
         ParticleP = particleP;
         SpeedRange = speedRange;
         PulseParticles = pulseParticles;
+        SlitsReflect = slitsReflect;
         PulseWidth = pulseWidth;
         Visibility = visibility;
         ProbVisPercent = probVisPercent;

@@ -950,6 +950,12 @@ PrefabInstance:
       propertyPath: m_enableWordWrapping
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 232669701549284370, guid: d23f60950e9997a4d8c91027da438899,
+        type: 3}
+      propertyPath: serializedProgramAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f84072b1dfa64c42a17dd321a2abcc2,
+        type: 2}
     - target: {fileID: 467359989396731584, guid: d23f60950e9997a4d8c91027da438899,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -1798,6 +1804,12 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 678865477}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1351811871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4887138703373089650, guid: d23f60950e9997a4d8c91027da438899,
+    type: 3}
+  m_PrefabInstance: {fileID: 813957319}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1376342287
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2529,6 +2541,10 @@ MonoBehaviour:
     - VRC.Udon.UdonBehaviour
   - gameObject: {fileID: 1621467206}
     ID: 48
+    SerializedTypeNames:
+    - VRC.Udon.UdonBehaviour
+  - gameObject: {fileID: 1351811871}
+    ID: 67
     SerializedTypeNames:
     - VRC.Udon.UdonBehaviour
   portraitCameraPositionOffset: {x: 0, y: 0, z: 0}

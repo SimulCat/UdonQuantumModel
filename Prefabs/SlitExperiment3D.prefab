@@ -1215,6 +1215,31 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3541792147318468586}
     m_Modifications:
+    - target: {fileID: 450416685837278893, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 450416685837278893, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 450416685837278893, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.0000339
+      objectReference: {fileID: 0}
+    - target: {fileID: 450416685837278893, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 450416685837278893, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -10
+      objectReference: {fileID: 0}
     - target: {fileID: 2233093340621823753, guid: a2f8006debc8bd54ab0a64b5ca883f0c,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -1571,6 +1596,11 @@ PrefabInstance:
     - target: {fileID: 4815790176182361629, guid: e6da32018a07b2d40a40246c06baf887,
         type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043112973555644766, guid: e6da32018a07b2d40a40246c06baf887,
+        type: 3}
+      propertyPath: m_IsOn
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5382671696862233590, guid: e6da32018a07b2d40a40246c06baf887,

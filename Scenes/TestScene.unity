@@ -451,12 +451,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1029834230829541492, guid: 59d9ea111c9f86b499fd539aacc26884,
-        type: 3}
-      propertyPath: m_IsOn
-      value: 0
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1069902876}
     - target: {fileID: 1123016493426463470, guid: 59d9ea111c9f86b499fd539aacc26884,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -853,12 +848,6 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8844631344921326913, guid: 59d9ea111c9f86b499fd539aacc26884,
-        type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 8844631344921326913, guid: 59d9ea111c9f86b499fd539aacc26884,
-        type: 3}
     - target: {fileID: 8885059696615730251, guid: 59d9ea111c9f86b499fd539aacc26884,
         type: 3}
       propertyPath: m_AnchorMax.x

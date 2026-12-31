@@ -278,6 +278,7 @@ Shader "Murpheus/Ballistic/Particle Scattering 3D"
 
                 // Divide time by period to get fraction of the cycle.
                 float cycles = ((_Play * _Time.y + (1-_Play)*_PauseTime)-_BaseTime)/cyclePeriod;
+                uint cycleIntHash = pcg_hash((uint)cycles) ^ idHash; // Different scattering for each cycle, but same for all 3 vertices of a triangle
                 float cycleTime = frac(cycles + continuous*hsh01)*cyclePeriod - pulseMax;
                 float timeOffset =  pulseDuration * invPi * asin(hshPlusMinus);
                 // Calculate distance travelled
@@ -293,8 +294,8 @@ Shader "Murpheus/Ballistic/Particle Scattering 3D"
                 // Start position is offset from the centre of the emission x,y by the grating distance.
                 float3 startPos = float3(preGratingDist-(localGridCentre.x),startPosV,startPosH);
 
-                float momentumHashH = RandomRange(2, idHash & 0xF0F0F0F0);
-                float momentumHashV = RandomRange(2, idHash & 0x0F0F0F0F);
+                float momentumHashH = RandomRange(2, cycleIntHash & 0xF0F0F0F0);
+                float momentumHashV = RandomRange(2, cycleIntHash & 0x0F0F0F0F);
                 float particleP = _ParticleP*voffset;
                 float momentumFrac = (particleP - _MinParticleP)/(_MaxParticleP-_MinParticleP);
                 // Sample the horizontal and vertical momentum maps to obtain the momentum Vector

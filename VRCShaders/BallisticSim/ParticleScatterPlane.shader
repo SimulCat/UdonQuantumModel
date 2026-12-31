@@ -201,9 +201,11 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float voffset = 1 + (_SpeedRange * invPi * asin(speedHash));
                 float vMin = particleV * (1 - _SpeedRange);
                 float cyclePeriod = (maxDiagonalDistance/vMin) + pulseMax;
+\
 
                 // Divide time by period to get fraction of the cycle.
                 float cycles = ((_Play * _Time.y + (1-_Play)*_PauseTime)-_BaseTime)/cyclePeriod;
+
                 float cycleTime = frac(cycles + continuous*hsh01)*cyclePeriod - pulseMax;
                 float timeOffset =  pulseDuration * invPi * asin(hshPlusMinus);
                 float trackDistance = (cycleTime + timeOffset)*particleV*voffset;
@@ -211,7 +213,8 @@ Shader "Murpheus/Ballistic/Particle Scattering 2D"
                 float preGratingDist = min(gratingDistance,trackDistance);
 
                 float2 preGratingPos = float2(preGratingDist-(localGridCentre.x),startPosY);
-                float momentumHash = RandomRange(2, idHash);
+                uint cycleInt = (uint)cycles; // Different scattering for each cycle, but same for all 3 vertices of a triangle
+                float momentumHash = RandomRange(2, idHash + cycleInt);
                 float particleP = _ParticleP*voffset;
                 float momentumFrac = (particleP - _MinParticleP)/(_MaxParticleP-_MinParticleP);
                 float3 sample = scatterDirection(particleP,momentumHash-1.0);
